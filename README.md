@@ -8,6 +8,20 @@ A cozy personal reading journal. Save the books you’ve read, rate them, write 
 - Add a book with its ISBN, title, notes, date read and rating
 - A journal-style page for each book
 
+## Screenshots
+
+### Bookshelf
+
+<img width="1091" height="895" alt="image" src="https://github.com/user-attachments/assets/9119ab9e-82da-4ff0-83af-61aad0298cd6" />
+
+### Add a book
+
+<img width="1021" height="435" alt="image" src="https://github.com/user-attachments/assets/fd742229-1a7d-480e-af5c-302b7651a10f" />
+
+### Book journal
+
+<img width="1127" height="857" alt="image" src="https://github.com/user-attachments/assets/a2addc08-c3e2-4f6a-971b-5bfe84bf6f2f" />
+
 ## Tech stack
 
 - Node.js and Express
@@ -105,3 +119,8 @@ Open <http://localhost:3000>.
 
 - Edit and delete books
 - Validate form input and handle database errors
+
+## Credits
+
+- Book covers are provided by the Open Library Covers API, a project of the Internet Archive.
+- UI styling designed with help from Claude by Anthropic.
