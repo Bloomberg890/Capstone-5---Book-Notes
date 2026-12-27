@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Notes</title>
+    <link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <h1>Book Notes</h1>
+
+    <div class="book-tile">
+        <% for (let a of books) { %>
+            <div class="book-card">
+            <a
+               href="/book/<%= a.isbn %>/" >
+                <img src="https://covers.openlibrary.org/b/isbn/<%= a.isbn %>-L.jpg?default=false">   
+            </a>
+            </div>
+        <% } %>
+    </div>
+    <button id="add-but" onclick="add()">Add Book</button>
+    <form action="/" method="post" id="add-form" hidden>
+        <input type="text" name="isbn" placeholder="ISBN">
+        <input type="text" name="title" placeholder="Title">
+        <input type="text" name="notes" placeholder="Notes">
+        <input type="date" name="date" placeholder="Date Read">
+        <input type="number" name="rating" placeholder="Rating">
+        <input type="submit" value="Submit">
+    </form>
+
+    <script>
+        function add() {
+            document.getElementById("add-form").removeAttribute("hidden");
+        }
+    </script>
+
+</body>
+</html>

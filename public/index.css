@@ -1,0 +1,301 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@600;700&family=Lora:wght@400;500&display=swap");
+
+:root {
+    --night: #1c100b;
+    --leather: #6e2f25;
+    --wood: #8a5530;
+    --gold: #d9ae63;
+    --glow: #fbe39a;
+    --paper: #f6e9cb;
+    --ink: #3b2618;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px;
+    background-color: var(--night);
+    background-image:
+        radial-gradient(circle at 50% 0, rgba(255, 190, 100, 0.35), transparent 55%),
+        linear-gradient(rgba(24, 12, 8, 0.72), rgba(24, 12, 8, 0.93)),
+        url("https://images6.alphacoders.com/389/389877.jpg");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    font-family: "Lora", Georgia, serif;
+    color: var(--glow);
+}
+
+/* ---------- Page title ---------- */
+body > h1 {
+    margin: 10px 0 48px;
+    text-align: center;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(44px, 7vw, 72px);
+    letter-spacing: 2px;
+    text-shadow: 0 0 24px rgba(255, 183, 77, 0.55), 0 4px 10px #000;
+}
+
+body > h1::after {
+    content: "❦";
+    display: block;
+    width: min(360px, 80%);
+    margin: 6px auto 0;
+    font-size: 26px;
+    color: var(--gold);
+    background:
+        linear-gradient(90deg, transparent, var(--gold)) left center / 42% 1px no-repeat,
+        linear-gradient(90deg, var(--gold), transparent) right center / 42% 1px no-repeat;
+}
+
+/* ---------- Bookshelf ---------- */
+.book-tile {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    row-gap: 36px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Each cell draws its own plank, so they join into long shelves */
+.book-card {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 316px;
+    padding-bottom: 26px;
+    background:
+        linear-gradient(#c58a52 0 5px, var(--wood) 5px 17px, #4a2a17 17px)
+        bottom / 100% 26px no-repeat;
+    filter: drop-shadow(0 12px 8px rgba(0, 0, 0, 0.5));
+}
+
+.book-card a {
+    position: relative;
+    width: 176px;
+    height: 266px;
+    overflow: hidden;
+    border-radius: 3px 10px 10px 3px;
+    background: linear-gradient(135deg, var(--leather), #3d1812);
+    box-shadow: 5px 0 0 #dccaa0, 10px 4px 14px rgba(0, 0, 0, 0.6);
+    transform-origin: bottom center;
+    transition: transform 0.25s ease;
+}
+
+/* Book spine crease */
+.book-card a::after,
+.book-card2::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+        rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.22) 5%,
+        rgba(0, 0, 0, 0.18) 8%, transparent 14%);
+    pointer-events: none;
+}
+
+.book-card a:hover,
+.book-card a:focus-visible {
+    transform: translateY(-14px) rotate(-3deg);
+}
+
+.book-card img,
+.book-card2 img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- Add button ---------- */
+#add-but,
+#add-form input[type="submit"] {
+    display: block;
+    margin: 46px auto 0;
+    padding: 14px 38px;
+    font: 700 22px "Cormorant Garamond", Georgia, serif;
+    color: var(--paper);
+    background: linear-gradient(#8d3f30, var(--leather));
+    border: 2px solid var(--gold);
+    border-radius: 40px;
+    box-shadow: inset 0 0 0 3px var(--leather), inset 0 0 0 4px rgba(217, 174, 99, 0.6),
+        0 8px 18px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+}
+
+#add-but:hover,
+#add-form input[type="submit"]:hover {
+    filter: brightness(1.15);
+}
+
+/* ---------- Library card form ---------- */
+/* :not([hidden]) keeps the form hidden until the button is clicked */
+#add-form:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    max-width: 560px;
+    margin: 30px auto;
+    padding: 34px;
+    background: var(--paper);
+    border-radius: 6px;
+    outline: 1px dashed var(--wood);
+    outline-offset: -12px;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+}
+
+#add-form input:not([type="submit"]) {
+    width: 100%;
+    padding: 10px 4px;
+    font: 700 22px "Caveat", cursive;
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid rgba(110, 47, 37, 0.4);
+}
+
+#add-form input::placeholder { color: #8b6c4f; }
+#add-form input[name="notes"],
+#add-form input[type="submit"] { grid-column: 1 / -1; }
+#add-form input[type="submit"] { margin-top: 8px; justify-self: center; }
+
+input:focus-visible,
+#add-but:focus-visible {
+    outline: 3px solid #ffb74d;
+    outline-offset: 3px;
+}
+
+/* ---------- Single book: an open journal ---------- */
+.bookpage {
+    display: flex;
+    gap: 56px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 36px;
+    background: linear-gradient(135deg, #5a281f, #301510);
+    border: 1px solid var(--gold);
+    border-radius: 8px 20px 20px 8px;
+    outline: 2px dashed rgba(217, 174, 99, 0.45);
+    outline-offset: -12px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+}
+
+.one { flex: 0 0 290px; padding-top: 20px; }
+
+.book-card2 {
+    position: relative;
+    width: 290px;
+    height: 430px;
+    overflow: hidden;
+    border-radius: 4px 12px 12px 4px;
+    background: var(--leather);
+    box-shadow: 6px 0 0 #dccaa0, 16px 20px 28px rgba(0, 0, 0, 0.6);
+    transform: rotate(-2deg);
+}
+
+.two {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    padding: 38px 40px;
+    color: var(--ink);
+    background: radial-gradient(circle, var(--paper) 60%, #e6d0a2);
+    border-radius: 4px 14px 14px 4px;
+    box-shadow: inset 14px 0 22px -12px rgba(80, 45, 20, 0.55);
+}
+
+/* Ribbon bookmark */
+.two::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    right: 34px;
+    width: 30px;
+    height: 100px;
+    background: #a63d32;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+}
+
+.book-label {
+    font: 500 22px "Caveat", cursive;
+    color: var(--leather);
+    text-transform: lowercase;
+}
+
+.two h1 {
+    margin: 4px 50px 16px 0;
+    font: 700 clamp(34px, 4vw, 52px)/1.1 "Cormorant Garamond", Georgia, serif;
+    overflow-wrap: anywhere;
+}
+
+.book-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    font-size: 15px;
+}
+
+.rating {
+    padding: 5px 16px;
+    color: var(--glow);
+    background: var(--leather);
+    border-radius: 30px;
+}
+
+.date {
+    margin-top: 12px;
+    font: 500 22px "Caveat", cursive;
+    color: #77543a;
+}
+
+.notes-section {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 3px double var(--wood);
+}
+
+.notes-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: var(--leather);
+}
+
+.notes-heading h2 {
+    margin: 0;
+    font: 700 32px "Cormorant Garamond", Georgia, serif;
+}
+
+/* Ruled notebook paper */
+.notes-content {
+    margin-top: 16px;
+    padding: 0 16px 0 48px;
+    font: 500 25px/36px "Caveat", cursive;
+    background:
+        linear-gradient(90deg, transparent 32px, rgba(166, 61, 50, 0.5) 32px 34px, transparent 34px),
+        repeating-linear-gradient(transparent 0 35px, rgba(90, 120, 150, 0.35) 35px 36px);
+}
+
+.notes-content p {
+    margin: 0;
+    min-height: 216px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 800px) {
+    body { padding: 16px; }
+    .bookpage { flex-direction: column; align-items: center; padding: 22px; }
+    .one { flex-basis: auto; }
+    .two { align-self: stretch; padding: 30px 20px; }
+    #add-form:not([hidden]) { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .book-card a { transition: none; }
+}
