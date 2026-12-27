@@ -1,0 +1,105 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap");
+
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px;
+
+    
+    background-image:
+        radial-gradient(ellipse at top, rgba(212, 169, 95, 0.22), transparent 60%),
+        linear-gradient(rgba(20, 12, 8, 0.65), rgba(20, 12, 8, 0.88)),
+        url("https://images6.alphacoders.com/389/389877.jpg");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+    color: rgb(251, 227, 154)
+}
+
+/* Step 3: Title with a gold rule */
+h1 {
+    margin: 20px 0 56px;
+    text-align: center;
+    font-size: 64px;
+    line-height: 1.1;
+    letter-spacing: 1px;
+    text-shadow: 0 3px 12px #000;
+}
+
+
+.book-tile {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Step 4: Cards shaped like book covers */
+.book-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 290px;
+    width: 190px;
+    padding: 0.9px;
+
+    overflow: hidden;
+
+    border-radius: 4px 12px 12px 4px;
+
+    box-shadow:
+        4px 0 0 #d9c7a0,       
+        12px 16px 24px rgba(0, 0, 0, 0.55);
+
+}
+
+book-card img {
+    max-height: 320px;
+    object-fit: contain;
+}
+
+.bookpage {
+    display: flex;
+    flex-direction: rows;
+    gap: 80px;
+    background: rgba(0, 0, 0, 0.292);
+    padding: 30px;
+    width: 1200px;
+    border-radius: 4px 12px 12px 4px;  
+    margin: 0 auto;
+
+}
+
+.one {
+    width: 1000px;
+}
+
+.book-card2 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 390px;
+    width: 290px;
+    padding: 0.9px;
+
+    overflow: hidden;
+
+    border-radius: 4px 12px 12px 4px;
+
+    box-shadow:
+        4px 0 0 #d9c7a0,       
+        12px 16px 24px rgba(0, 0, 0, 0.55);
+
+}
+
+.book-card2 img {
+    max-height: 490px;
+    object-fit: contain;
+}
